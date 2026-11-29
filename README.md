@@ -40,6 +40,18 @@ Shows live status data from the hotspot directly in Home Assistant: connection s
 2. Enter the IP address of your openSPOT4 (e.g. `192.168.1.50`). Password only if one is set in the web interface.
 3. Done - no YAML, no API keys needed.
 
+## Dashboard example
+
+In the [`examples/`](examples/) folder you find a ready-made dashboard view from a real setup:
+live call display with a large callsign, a table of recent calls (time, callsign, TG, duration, BER),
+status tiles (battery, Wi-Fi, CPU, firmware) and controls (connector, profile, reboot with confirmation).
+
+> **Please note:** The entity IDs in the example file (e.g. `sensor.buro_openspot4_pro_status`) are
+> **device-specific** - Home Assistant assigns them per device when the integration is set up, so they
+> are different in every installation. They are **not** adjusted automatically. After copying the view,
+> replace all entity IDs with your own - you find them under Settings -> Devices & Services -> openSPOT
+> (e.g. click on an entity and check its ID), or use a find-and-replace on the device-name prefix.
+
 ## Important: only ONE WebSocket client
 
 The openSPOT4 accepts **only a single WebSocket client**. If the hotspot web interface is open in a
@@ -60,7 +72,8 @@ Restart Home Assistant after changing the logger configuration.
 
 ## Compatibility
 
-- Tested with SharkRF openSPOT4 (firmware with the `/gettok`, `/login`, `/check` + WebSocket API).
+- Tested with openSPOT4 Pro (current firmware). Feedback from owners of other openSPOT4 variants
+  (and other modes: C4FM, D-STAR, NXDN, P25, POCSAG) is very welcome.
 - The old openSPOT1 `.cgi` endpoints are **not** supported - this integration speaks the newer API only.
 
 ## Deutsche Kurzanleitung
@@ -72,6 +85,8 @@ Inoffizielle Home-Assistant-Integration fuer den SharkRF openSPOT4 DMR-Hotspot.
 3. Einstellungen -> Geraete & Dienste -> Integration hinzufuegen -> "openSPOT" -> IP-Adresse des Hotspots eingeben (Passwort nur, falls in der Weboberflaeche vergeben).
 
 **Wichtig:** Der openSPOT4 erlaubt nur EINEN WebSocket-Client. Das Web-Interface im Browser schliessen, sonst bekommt Home Assistant keine Verbindung (Close-Code 4000, "Sitzung wird woanders genutzt").
+
+**Dashboard-Beispiel:** Im Ordner [`examples/`](examples/) liegt eine fertige Ansicht (Live-Anruf, Anruf-Tabelle, Status, Steuerung). Die Entity-IDs im Beispiel sind geraetebezogen und muessen nach dem Kopieren an die eigenen IDs angepasst werden - das geht nicht automatisch.
 
 ## License
 
