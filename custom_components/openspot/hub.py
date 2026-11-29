@@ -68,6 +68,8 @@ class OpenSpotHub:
         self.boot_time: datetime | None = None
         self.power: dict[str, Any] = {}
         self.info: dict[str, Any] = {}
+        self.fwu: dict[str, Any] = {}
+        self.fwu_parts: list[dict[str, Any]] = []
         self.profiles: list[str] = []
         self.active_profile: int | None = None
 
@@ -218,6 +220,26 @@ class OpenSpotHub:
         if new == self.power:
             return False
         self.power = new
+        return True
+
+    def _msg_fwustate(self, msg: dict) -> bool:
+        new = {
+            "state": msg.get("state"),
+            "progress": msg.get("progress"),
+            "dlname": decode(msg.get("dlname")) or None,
+            "retryinsecs": msg.get("retryinsecs"),
+            "rebootat": msg.get("rebootat"),
+        }
+        if new == self.fwu:
+            return False
+        self.fwu = new
+        return True
+
+    def _msg_fwuinfo(self, msg: dict) -> bool:
+        parts = msg.get("parts") or []
+        if parts == self.fwu_parts:
+            return False
+        self.fwu_parts = parts
         return True
 
     def _msg_info(self, msg: dict) -> None:
