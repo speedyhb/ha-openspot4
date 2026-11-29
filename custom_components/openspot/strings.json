@@ -42,13 +42,17 @@
             "battery_remaining": { "name": "Battery remaining" },
             "wifi_rssi": { "name": "Wi-Fi signal" },
             "boot_time": { "name": "Boot time" },
-            "firmware": { "name": "Firmware" }
+            "firmware": { "name": "Firmware" },
+            "firmware_update_state": { "name": "Firmware update state" },
+            "firmware_update_progress": { "name": "Firmware update progress" },
+            "firmware_update_info": { "name": "Available updates" }
         },
         "binary_sensor": {
             "connected": { "name": "Connection" },
             "call_active": { "name": "Active call" },
             "transmitting": { "name": "Transmitting" },
-            "charging": { "name": "Charging" }
+            "charging": { "name": "Charging" },
+            "firmware_update_available": { "name": "Update available" }
         },
         "select": {
             "connector_select": { "name": "Select connector" },
