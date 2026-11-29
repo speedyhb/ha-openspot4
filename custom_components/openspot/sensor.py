@@ -23,7 +23,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import OpenSpotConfigEntry
-from .const import CONNECTOR_NAMES, MODEM_MODES, STATE_NAMES
+from .const import CONNECTOR_NAMES, FWU_STATE_NAMES, MODEM_MODES, STATE_NAMES
 from .entity import OpenSpotEntity
 from .hub import OpenSpotHub
 
@@ -135,6 +135,31 @@ SENSORS: tuple[OSSensorDescription, ...] = (
         key="boot_time", device_class=SensorDeviceClass.TIMESTAMP,
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda h: h.boot_time, listen={"time"},
+    ),
+    # --- Firmware-Update ---
+    OSSensorDescription(
+        key="firmware_update_state", icon="mdi:cloud-check", device_class=SensorDeviceClass.ENUM,
+        options=list(dict.fromkeys(FWU_STATE_NAMES.values())),
+        value_fn=lambda h: FWU_STATE_NAMES.get(h.fwu.get("state")) if h.fwu else None,
+        attrs_fn=lambda h: {
+            k: v for k, v in h.fwu.items() if k != "state" and v not in (None, 0, "")
+        } or None,
+        listen={"fwustate"},
+    ),
+    OSSensorDescription(
+        key="firmware_update_progress", icon="mdi:progress-download",
+        native_unit_of_measurement=PERCENTAGE, state_class=SensorStateClass.MEASUREMENT,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda h: h.fwu.get("progress") if h.fwu.get("state") in (9, 13) else None,
+        listen={"fwustate"},
+    ),
+    OSSensorDescription(
+        key="firmware_update_info", icon="mdi:update",
+        value_fn=lambda h: ", ".join(
+            f"{p.get('name')} {p.get('version')}" for p in h.fwu_parts
+        ) or None,
+        attrs_fn=lambda h: {p.get("name", "part"): p for p in h.fwu_parts} or None,
+        listen={"fwuinfo"},
     ),
     OSSensorDescription(
         key="firmware", icon="mdi:chip", entity_category=EntityCategory.DIAGNOSTIC,
