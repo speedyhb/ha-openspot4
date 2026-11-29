@@ -72,3 +72,22 @@ ET_MODES = {
     32768: "P25",
     65536: "POCSAG",
 }
+
+# Firmware-Upgrade-Prozess (Push "fwustate")
+FWU_STATE_NAMES: dict[int, str] = {
+    0: "External flash not found",
+    1: "Idle",
+    2: "Checking for updates",
+    3: "Retrying check",
+    4: "Up to date",
+    5: "Firmware update available",
+    6: "Data update available",
+    7: "Firmware and data update available",
+    8: "Preparing download",
+    9: "Downloading",
+    10: "Reboot to bootloader scheduled",
+    11: "Reboot scheduled (RX/TX delay)",
+    12: "Downloading auth token",
+    13: "Verifying stored data",
+    14: "Erasing external flash",
+}
