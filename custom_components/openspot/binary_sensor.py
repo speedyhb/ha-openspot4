@@ -42,6 +42,11 @@ BINARY: tuple[OSBinaryDescription, ...] = (
         listen={"state"},
     ),
     OSBinaryDescription(
+        key="firmware_update_available", device_class=BinarySensorDeviceClass.UPDATE,
+        value_fn=lambda h: h.fwu.get("state") in (5, 6, 7) if h.fwu.get("state") is not None else None,
+        listen={"fwustate"},
+    ),
+    OSBinaryDescription(
         key="charging", device_class=BinarySensorDeviceClass.BATTERY_CHARGING,
         value_fn=lambda h: bool(h.power.get("charging")) if h.power else None,
         listen={"pwr"},
