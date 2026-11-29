@@ -1,0 +1,164 @@
+# Beispiel-Dashboard für die openSPOT-Integration
+#
+# Komplette Ansicht aus einer laufenden Home-Assistant-Installation:
+# Live-Anruf-Anzeige mit großem Rufzeichen, Tabelle der letzten Anrufe,
+# Status-Tiles (Akku, WLAN, CPU, ...) und Steuerung (Connector, Profil, Neustart).
+#
+# Verwendung:
+#   1. In Lovelace einen neuen Abschnitte-Reiter anlegen (Type: Sections)
+#   2. Den Inhalt unten in die YAML des Reiters einfügen
+#   3. Entity-IDs anpassen: Die IDs unten heißen
+#      sensor.buro_openspot4_pro_* bzw. binary_sensor.buro_openspot4_pro_*
+#      (Gerätename "buro"). Bei dir heißt das Gerät anders - die eigenen
+#      Entity-IDs findest du unter Einstellungen -> Geräte & Dienste -> openSPOT.
+#
+# Hinweise:
+#   - Die Karten nutzen standardmäßige HA-Karten (markdown, tile, heading)
+#     - keine HACS-Abhängigkeiten.
+#   - Der Button "Neustart" fragt über confirmation nach, bevor er auslöst.
+
+type: sections
+path: openspot
+title: openSPOT
+icon: mdi:radio-tower
+max_columns: 3
+sections:
+- type: grid
+  column_span: 2
+  cards:
+  - type: heading
+    heading: Live-Anruf
+    icon: mdi:account-voice
+    badges:
+    - type: entity
+      entity: binary_sensor.buro_openspot4_pro_aktiver_anruf
+      show_state: true
+      color: red
+    - type: entity
+      entity: binary_sensor.buro_openspot4_pro_sendet
+      show_state: true
+      color: orange
+  - type: markdown
+    grid_options:
+      columns: full
+    content: '{% set s = ''sensor.buro_openspot4_pro_sprecher'' %}{% set l = ''sensor.buro_openspot4_pro_letzter_anruf'' %}{% if is_state(''binary_sensor.buro_openspot4_pro_aktiver_anruf'',''on'') %}<ha-alert
+      alert-type="error">🔴 <b>LIVE</b> · {{ state_attr(s,''mode'') or '''' }}{% if state_attr(s,''timeslot'') %} TS{{ state_attr(s,''timeslot'') }}{% endif %} · über {{ state_attr(s,''direction'') or ''''
+      }}</ha-alert>
+
+
+      <h1 style="font-size:3.2em;margin:8px 0">🎙️ {{ states(s) }}</h1>
+
+      <h2 style="font-size:1.8em;margin:4px 0">{{ state_attr(s,''name'') or '''' }}{% if state_attr(s,''country'') %} · {{ state_attr(s,''country'') }}{% endif %}</h2>
+
+      <h2 style="font-size:2em;margin:8px 0;color:var(--primary-color)">➜ TG {{ state_attr(s,''dst'') }}</h2>
+
+      {% if state_attr(s,''talker_alias'') %}<p style="font-size:1.3em">🏷️ {{ state_attr(s,''talker_alias'') }}</p>{% endif %}{% if states(''sensor.buro_openspot4_pro_anruf_rssi'') not in [''unknown'',''unavailable'']
+      %}<p style="font-size:1.3em">📶 {{ states(''sensor.buro_openspot4_pro_anruf_rssi'') }} dBm</p>{% endif %}{% elif state_attr(l,''callsign'') %}<ha-alert alert-type="info">Gerade kein Anruf – zuletzt
+      gehört:</ha-alert>
+
+
+      <h1 style="font-size:2.6em;margin:8px 0">{{ state_attr(l,''callsign'') }}{% if state_attr(l,''name'') %} · {{ state_attr(l,''name'') }}{% endif %}</h1>
+
+      <h2 style="font-size:1.6em;margin:4px 0;color:var(--primary-color)">➜ TG {{ state_attr(l,''dst'') }} · {{ state_attr(l,''duration'') }} s · {{ as_timestamp(state_attr(l,''time'')) | timestamp_custom(''%H:%M:%S'')
+      }} Uhr</h2>{% else %}<h2 style="font-size:2em">📻 Warte auf den ersten Anruf …</h2>{% endif %}'
+  - type: heading
+    heading: Letzte Anrufe
+    icon: mdi:history
+    heading_style: subtitle
+  - type: markdown
+    grid_options:
+      columns: full
+    content: '{% set h = state_attr(''sensor.buro_openspot4_pro_letzter_anruf'',''history'') or [] %}{% if h %}| Zeit | Rufzeichen | Name | Ziel | Dauer | BER |
+
+      |:--|:--|:--|:--|--:|--:|
+
+      {% for c in h %}| {{ as_timestamp(c.time) | timestamp_custom(''%H:%M'') }} | **{{ c.callsign }}** | {{ c.name or '''' }} | TG {{ c.dst }} | {{ c.duration }} s | {{ c.ber if c.ber is not none else
+      ''–'' }}{{ '' %'' if c.ber is not none else '''' }} |
+
+      {% endfor %}{% else %}Noch keine Anrufe.{% endif %}'
+- type: grid
+  cards:
+  - type: heading
+    heading: Status
+    icon: mdi:radio-tower
+  - type: tile
+    entity: sensor.buro_openspot4_pro_status
+    name: Status
+    grid_options:
+      columns: 12
+  - type: tile
+    entity: binary_sensor.buro_openspot4_pro_verbindung
+    name: Verbindung
+    grid_options:
+      columns: 6
+  - type: tile
+    entity: sensor.buro_openspot4_pro_modem_modus
+    name: Modus
+    grid_options:
+      columns: 6
+  - type: tile
+    entity: sensor.buro_openspot4_pro_verbunden_mit
+    name: Server
+    grid_options:
+      columns: 12
+  - type: tile
+    entity: sensor.buro_openspot4_pro_akku
+    name: Akku
+    grid_options:
+      columns: 6
+    features:
+    - type: bar-gauge
+      min: 0
+      max: 100
+  - type: tile
+    entity: binary_sensor.buro_openspot4_pro_ladt
+    name: Lädt
+    grid_options:
+      columns: 6
+  - type: tile
+    entity: sensor.buro_openspot4_pro_wlan_signal
+    name: WLAN
+    grid_options:
+      columns: 4
+  - type: tile
+    entity: sensor.buro_openspot4_pro_gestartet
+    name: Läuft seit
+    grid_options:
+      columns: 4
+  - type: tile
+    entity: sensor.buro_openspot4_pro_cpu_temperatur
+    name: CPU
+    icon: mdi:thermometer
+    grid_options:
+      columns: 4
+  - type: heading
+    heading: Steuerung
+    icon: mdi:tune
+  - type: tile
+    entity: select.buro_openspot4_pro_connector_wahlen
+    name: Connector
+    grid_options:
+      columns: 12
+    features:
+    - type: select-options
+  - type: tile
+    entity: select.buro_openspot4_pro_profil
+    name: Profil
+    grid_options:
+      columns: 12
+    features:
+    - type: select-options
+  - type: tile
+    entity: button.buro_openspot4_pro_neustart
+    name: openSPOT neu starten
+    icon: mdi:restart
+    color: red
+    grid_options:
+      columns: 12
+    tap_action:
+      action: perform-action
+      perform_action: button.press
+      target:
+        entity_id: button.buro_openspot4_pro_neustart
+      confirmation:
+        text: openSPOT wirklich neu starten?
