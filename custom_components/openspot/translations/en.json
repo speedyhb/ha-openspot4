@@ -1,0 +1,73 @@
+{
+    "config":  {
+                   "step":  {
+                                "user":  {
+                                             "title":  "openSPOT verbinden",
+                                             "description":  "IP-Adresse des openSPOT. Passwort nur eintragen, wenn in der Weboberfläche eins vergeben ist.",
+                                             "data":  {
+                                                          "host":  "Host / IP",
+                                                          "password":  "Passwort (optional)"
+                                                      }
+                                         },
+                                "reauth_confirm":  {
+                                                       "title":  "Passwort erneuern",
+                                                       "data":  {
+                                                                    "password":  "Passwort (optional)"
+                                                                }
+                                                   }
+                            },
+                   "error":  {
+                                 "cannot_connect":  "openSPOT nicht erreichbar.",
+                                 "invalid_auth":  "Passwort falsch."
+                             },
+                   "abort":  {
+                                 "already_configured":  "Dieser openSPOT ist schon eingerichtet.",
+                                 "reauth_successful":  "Passwort aktualisiert."
+                             }
+               },
+    "entity":  {
+                   "sensor":  {
+                                  "status":  { "name":  "Status" },
+                                  "connected_to":  { "name":  "Verbunden mit" },
+                                  "connector":  { "name":  "Connector" },
+                                  "modem_mode":  { "name":  "Modem-Modus" },
+                                  "caller":  { "name":  "Sprecher" },
+                                  "caller_name":  { "name":  "Name" },
+                                  "call_destination":  { "name":  "Ziel" },
+                                  "talker_alias":  { "name":  "Talker Alias" },
+                                  "call_rssi":  { "name":  "Anruf-RSSI" },
+                                  "last_call":  { "name":  "Letzter Anruf" },
+                                  "battery":  { "name":  "Akku" },
+                                  "cpu_temperature":  { "name":  "CPU-Temperatur" },
+                                  "battery_remaining":  { "name":  "Akku-Restlaufzeit" },
+                                  "wifi_rssi":  { "name":  "WLAN-Signal" },
+                                  "boot_time":  { "name":  "Gestartet" },
+                                  "firmware":  { "name":  "Firmware" }
+                              },
+                   "binary_sensor":  {
+                                         "connected":  { "name":  "Verbindung" },
+                                         "call_active":  { "name":  "Aktiver Anruf" },
+                                         "transmitting":  { "name":  "Sendet" },
+                                         "charging":  { "name":  "Lädt" }
+                                     },
+                   "select":  {
+                                  "connector_select":  { "name":  "Connector wählen" },
+                                  "profile":  { "name":  "Profil" }
+                              },
+                   "button":  {
+                                  "reboot":  { "name":  "Neustart" }
+                              },
+                   "event":  {
+                                 "call":  {
+                                              "name":  "Anruf",
+                                              "state_attributes":  {
+                                                                       "event_type":  {
+                                                                                          "state":  {
+                                                                                                        "call_ended":  "Anruf beendet"
+                                                                                                    }
+                                                                                      }
+                                                                   }
+                                          }
+                             }
+               }
+}
