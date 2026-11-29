@@ -123,7 +123,7 @@ class OpenSpotHub:
             try:
                 handler(await self.client.get(cgi))
             except (OpenSpotError, asyncio.TimeoutError) as err:
-                _LOGGER.debug("openSPOT get %s fehlgeschlagen: %s", cgi, err)
+                _LOGGER.debug("openSPOT get %s failed: %s", cgi, err)
         self._notify("initial")
 
     # ---------- Antworten ----------
@@ -283,7 +283,7 @@ class OpenSpotHub:
                 "timeslot": (2 if et & ET_TS2 else 1) if mode == "DMR" else None,
                 "private": bool(et & ET_PRIVATE),
                 "data": bool(et & ET_DATA),
-                "direction": "RF" if et & ET_FROM_MODEM else "Netz",
+                "direction": "RF" if et & ET_FROM_MODEM else "Network",
                 "talker_alias": None,
                 "rssi": None,
                 "started": dt_util.utcnow().isoformat(timespec="seconds"),
@@ -297,7 +297,7 @@ class OpenSpotHub:
             call = {
                 "id": msg.get("id"), "src": src, "callsign": info.get("callsign") or src,
                 "name": info.get("name"), "country": info.get("country"), "dst": dst,
-                "mode": mode, "direction": "RF" if et & ET_FROM_MODEM else "Netz",
+                "mode": mode, "direction": "RF" if et & ET_FROM_MODEM else "Network",
                 "timeslot": (2 if et & ET_TS2 else 1) if mode == "DMR" else None,
                 "talker_alias": None,
             }

@@ -1,7 +1,7 @@
 # openSPOT4 for Home Assistant (PRIVATE PRE-RELEASE)
 
 > **STATUS: PRIVAT - noch nicht veroeffentlicht.**
-> Private Pre-Release. Noch offen vor einer Veroeffentlichung: deutsche Zustands-Namen in const.py auf Translation-Keys umbauen.
+> Private Pre-Release. State names, log messages and default UI strings are English; German labels come from translations/de.json.
 
 Unofficial Home Assistant integration for the [SharkRF openSPOT4](https://sharkrf.com/) DMR (and more) hotspot.
 Shows live status data from the hotspot directly in Home Assistant: connection state, connected reflector/repeater, RSSI, BER, battery, call log and more.

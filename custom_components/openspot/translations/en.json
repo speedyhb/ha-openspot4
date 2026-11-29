@@ -1,73 +1,73 @@
 {
-    "config":  {
-                   "step":  {
-                                "user":  {
-                                             "title":  "openSPOT verbinden",
-                                             "description":  "IP-Adresse des openSPOT. Passwort nur eintragen, wenn in der Weboberfläche eins vergeben ist.",
-                                             "data":  {
-                                                          "host":  "Host / IP",
-                                                          "password":  "Passwort (optional)"
-                                                      }
-                                         },
-                                "reauth_confirm":  {
-                                                       "title":  "Passwort erneuern",
-                                                       "data":  {
-                                                                    "password":  "Passwort (optional)"
-                                                                }
-                                                   }
-                            },
-                   "error":  {
-                                 "cannot_connect":  "openSPOT nicht erreichbar.",
-                                 "invalid_auth":  "Passwort falsch."
-                             },
-                   "abort":  {
-                                 "already_configured":  "Dieser openSPOT ist schon eingerichtet.",
-                                 "reauth_successful":  "Passwort aktualisiert."
-                             }
-               },
-    "entity":  {
-                   "sensor":  {
-                                  "status":  { "name":  "Status" },
-                                  "connected_to":  { "name":  "Verbunden mit" },
-                                  "connector":  { "name":  "Connector" },
-                                  "modem_mode":  { "name":  "Modem-Modus" },
-                                  "caller":  { "name":  "Sprecher" },
-                                  "caller_name":  { "name":  "Name" },
-                                  "call_destination":  { "name":  "Ziel" },
-                                  "talker_alias":  { "name":  "Talker Alias" },
-                                  "call_rssi":  { "name":  "Anruf-RSSI" },
-                                  "last_call":  { "name":  "Letzter Anruf" },
-                                  "battery":  { "name":  "Akku" },
-                                  "cpu_temperature":  { "name":  "CPU-Temperatur" },
-                                  "battery_remaining":  { "name":  "Akku-Restlaufzeit" },
-                                  "wifi_rssi":  { "name":  "WLAN-Signal" },
-                                  "boot_time":  { "name":  "Gestartet" },
-                                  "firmware":  { "name":  "Firmware" }
-                              },
-                   "binary_sensor":  {
-                                         "connected":  { "name":  "Verbindung" },
-                                         "call_active":  { "name":  "Aktiver Anruf" },
-                                         "transmitting":  { "name":  "Sendet" },
-                                         "charging":  { "name":  "Lädt" }
-                                     },
-                   "select":  {
-                                  "connector_select":  { "name":  "Connector wählen" },
-                                  "profile":  { "name":  "Profil" }
-                              },
-                   "button":  {
-                                  "reboot":  { "name":  "Neustart" }
-                              },
-                   "event":  {
-                                 "call":  {
-                                              "name":  "Anruf",
-                                              "state_attributes":  {
-                                                                       "event_type":  {
-                                                                                          "state":  {
-                                                                                                        "call_ended":  "Anruf beendet"
-                                                                                                    }
-                                                                                      }
-                                                                   }
-                                          }
-                             }
-               }
+    "config": {
+        "step": {
+            "user": {
+                "title": "Connect to openSPOT",
+                "description": "IP address of the openSPOT. Enter a password only if one is set in the web interface.",
+                "data": {
+                    "host": "Host / IP",
+                    "password": "Password (optional)"
+                }
+            },
+            "reauth_confirm": {
+                "title": "Update password",
+                "data": {
+                    "password": "Password (optional)"
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "Cannot reach the openSPOT.",
+            "invalid_auth": "Wrong password."
+        },
+        "abort": {
+            "already_configured": "This openSPOT is already set up.",
+            "reauth_successful": "Password updated."
+        }
+    },
+    "entity": {
+        "sensor": {
+            "status": { "name": "Status" },
+            "connected_to": { "name": "Connected to" },
+            "connector": { "name": "Connector" },
+            "modem_mode": { "name": "Modem mode" },
+            "caller": { "name": "Caller" },
+            "caller_name": { "name": "Name" },
+            "call_destination": { "name": "Destination" },
+            "talker_alias": { "name": "Talker alias" },
+            "call_rssi": { "name": "Call RSSI" },
+            "last_call": { "name": "Last call" },
+            "battery": { "name": "Battery" },
+            "cpu_temperature": { "name": "CPU temperature" },
+            "battery_remaining": { "name": "Battery remaining" },
+            "wifi_rssi": { "name": "Wi-Fi signal" },
+            "boot_time": { "name": "Boot time" },
+            "firmware": { "name": "Firmware" }
+        },
+        "binary_sensor": {
+            "connected": { "name": "Connection" },
+            "call_active": { "name": "Active call" },
+            "transmitting": { "name": "Transmitting" },
+            "charging": { "name": "Charging" }
+        },
+        "select": {
+            "connector_select": { "name": "Select connector" },
+            "profile": { "name": "Profile" }
+        },
+        "button": {
+            "reboot": { "name": "Reboot" }
+        },
+        "event": {
+            "call": {
+                "name": "Call",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "call_ended": "Call ended"
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

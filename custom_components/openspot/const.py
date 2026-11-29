@@ -1,31 +1,31 @@
-"""Konstanten für die openSPOT-Integration."""
+"""Constants for the openSPOT integration."""
 
 DOMAIN = "openspot"
 WS_PROTOCOL = "openspot4"
 SIGNAL_UPDATE = f"{DOMAIN}_update_{{}}"
 HISTORY_SIZE = 20
 
-# Gerätezustand (Push "state")
+# Device state (push "state")
 STATE_NAMES: dict[int, str] = {
-    1: "Hardwarefehler",
-    2: "Sendet (Modem TX)",
-    3: "Sendet CW-ID",
-    4: "BCLO aktiv",
-    5: "Empfängt (Modem RX)",
-    6: "Empfang ignoriert",
-    7: "WLAN getrennt",
-    8: "WLAN startet",
-    9: "AP-Modus, kein Client",
-    10: "AP-Modus, Client verbunden",
-    11: "WLAN verbindet",
-    12: "Internetfehler",
-    13: "Spezial-Connector aktiv",
-    14: "Connector verbindet",
-    15: "Verbunden",
-    16: "Startet neu",
-    17: "Schaltet ab",
-    18: "Anruf aus dem Netz",
-    19: "Anruf vom Gerät",
+    1: "Hardware fault",
+    2: "Transmitting (modem TX)",
+    3: "Transmitting CW ID",
+    4: "BCLO active",
+    5: "Receiving (modem RX)",
+    6: "Reception ignored",
+    7: "Wi-Fi disconnected",
+    8: "Wi-Fi starting",
+    9: "AP mode, no client",
+    10: "AP mode, client connected",
+    11: "Wi-Fi connecting",
+    12: "Internet error",
+    13: "Special connector active",
+    14: "Connector connecting",
+    15: "Connected",
+    16: "Rebooting",
+    17: "Shutting down",
+    18: "Call from network",
+    19: "Call from device",
 }
 CONNECTED_STATES = {2, 3, 4, 5, 6, 15, 18, 19}
 
@@ -57,7 +57,7 @@ MODEM_MODES: dict[int, str] = {
     7: "POCSAG",
 }
 
-# Bits im Feld "entrytype" von calllog
+# Bits in the calllog "entrytype" field
 ET_DATA = 1
 ET_FROM_MODEM = 2
 ET_PRIVATE = 4

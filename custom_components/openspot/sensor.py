@@ -108,9 +108,9 @@ SENSORS: tuple[OSSensorDescription, ...] = (
         native_unit_of_measurement=PERCENTAGE, state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda h: h.power.get("percent") if h.power.get("detected") else None,
         attrs_fn=lambda h: {
-            "restlaufzeit_min": h.power.get("remaining_min"),
-            "spannung_mv": h.power.get("mv"),
-            "ladestrom_ma": h.power.get("curr_ma"),
+            "remaining_min": h.power.get("remaining_min"),
+            "voltage_mv": h.power.get("mv"),
+            "current_ma": h.power.get("curr_ma"),
         },
         listen={"pwr"},
     ),

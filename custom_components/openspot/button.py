@@ -28,4 +28,4 @@ class RebootButton(OpenSpotEntity, ButtonEntity):
         try:
             await self.hub.async_reboot()
         except OpenSpotError as err:
-            raise HomeAssistantError(f"Neustart fehlgeschlagen: {err}") from err
+            raise HomeAssistantError(f"Reboot failed: {err}") from err

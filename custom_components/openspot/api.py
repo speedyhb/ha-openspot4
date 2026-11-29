@@ -83,7 +83,7 @@ class OpenSpotClient:
                     method, f"{self.base}/{path}", headers=headers, **kwargs
                 ) as resp:
                     if resp.status == 401:
-                        raise OpenSpotAuthError("Passwort falsch")
+                        raise OpenSpotAuthError("Wrong password")
                     resp.raise_for_status()
                     return await resp.json(content_type=None)
             except OpenSpotAuthError:
@@ -135,19 +135,19 @@ class OpenSpotClient:
                     await self.login()
                 await self._listen()
             except OpenSpotAuthError:
-                _LOGGER.error("openSPOT %s: Login fehlgeschlagen (Passwort?)", self.host)
+                _LOGGER.error("openSPOT %s: login failed (password?)", self.host)
                 self._jwt = None
             except asyncio.CancelledError:
                 raise
             except aiohttp.WSServerHandshakeError as err:
-                _LOGGER.debug("WS-Handshake abgelehnt (%s) – neuer Login", err.status)
+                _LOGGER.debug("WS handshake rejected (%s) - re-authenticating", err.status)
                 self._jwt = None
             except Exception as err:  # noqa: BLE001
-                _LOGGER.debug("openSPOT %s Verbindung verloren: %s", self.host, err)
+                _LOGGER.debug("openSPOT %s connection lost: %s", self.host, err)
             self._set_connected(False)
             for fut in self._pending.values():
                 if not fut.done():
-                    fut.set_exception(OpenSpotError("Verbindung getrennt"))
+                    fut.set_exception(OpenSpotError("Connection lost"))
             self._pending.clear()
             if not self._stop:
                 await asyncio.sleep(RECONNECT_DELAY)
@@ -160,7 +160,7 @@ class OpenSpotClient:
         ) as ws:
             self._ws = ws
             self._set_connected(True)
-            _LOGGER.info("openSPOT %s verbunden", self.host)
+            _LOGGER.info("Connected to openSPOT %s", self.host)
             async for msg in ws:
                 if msg.type == aiohttp.WSMsgType.TEXT:
                     try:
@@ -171,7 +171,7 @@ class OpenSpotClient:
                 elif msg.type in (aiohttp.WSMsgType.CLOSE, aiohttp.WSMsgType.ERROR):
                     break
             if ws.close_code == 4000:
-                _LOGGER.warning("openSPOT: Sitzung wird woanders genutzt – neuer Login")
+                _LOGGER.warning("openSPOT: session in use elsewhere - re-authenticating")
                 self._jwt = None
         self._ws = None
 
@@ -194,11 +194,11 @@ class OpenSpotClient:
             try:
                 self._on_message(data)
             except Exception:  # noqa: BLE001
-                _LOGGER.exception("Fehler bei openSPOT-Nachricht %s", data.get("type"))
+                _LOGGER.exception("Error processing openSPOT message %s", data.get("type"))
 
     async def request(self, rtype: str, cgi: str, data: dict | None = None) -> Any:
         if self._ws is None or self._ws.closed:
-            raise OpenSpotError("Nicht verbunden")
+            raise OpenSpotError("Not connected")
         rid = random.randint(1, 65534)
         while rid in self._pending:
             rid = random.randint(1, 65534)

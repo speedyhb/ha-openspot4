@@ -41,7 +41,7 @@ class ConnectorSelect(OpenSpotEntity, SelectEntity):
         try:
             await self.hub.async_set_connector(cid)
         except OpenSpotError as err:
-            raise HomeAssistantError(f"Connector konnte nicht gewechselt werden: {err}") from err
+            raise HomeAssistantError(f"Failed to switch connector: {err}") from err
 
 
 class ProfileSelect(OpenSpotEntity, SelectEntity):
@@ -72,4 +72,4 @@ class ProfileSelect(OpenSpotEntity, SelectEntity):
         try:
             await self.hub.async_set_profile(self.options.index(option))
         except OpenSpotError as err:
-            raise HomeAssistantError(f"Profil konnte nicht gewechselt werden: {err}") from err
+            raise HomeAssistantError(f"Failed to switch profile: {err}") from err

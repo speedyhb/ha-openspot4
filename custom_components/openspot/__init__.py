@@ -28,7 +28,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: OpenSpotConfigEntry) -> 
     try:
         device = await probe.check()
     except OpenSpotError as err:
-        raise ConfigEntryNotReady(f"openSPOT {host} nicht erreichbar: {err}") from err
+        raise ConfigEntryNotReady(f"openSPOT {host} unreachable: {err}") from err
 
     hub = OpenSpotHub(hass, host, entry.data[CONF_PASSWORD], device)
     entry.runtime_data = hub
