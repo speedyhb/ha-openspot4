@@ -17,6 +17,7 @@ Shows live status data from the hotspot directly in Home Assistant: connection s
 - Live call view: callsign, name, destination, talker alias, RSSI
 - Call log with last calls (callsign, mode, timeslot, BER, loss, duration)
 - Battery status, CPU temperature, WiFi signal, firmware
+- Firmware update sensors: update state, progress, available versions, "Update available"
 - Select connector and configuration profile, reboot button
 - "Call ended" event for automations
 
@@ -40,6 +41,20 @@ Shows live status data from the hotspot directly in Home Assistant: connection s
 1. Settings -> Devices & Services -> **Add Integration** -> search for **openSPOT**.
 2. Enter the IP address of your openSPOT4 (e.g. `192.168.1.50`). Password only if one is set in the web interface.
 3. Done - no YAML, no API keys needed.
+
+## Firmware update sensors
+
+Available since v1.2.0. These entities only **show** the update status, they do not install updates.
+
+| Entity | Type | Description |
+|---|---|---|
+| Firmware update state | Sensor | Current step, e.g. "Up to date" or "Downloading" |
+| Firmware update progress | Sensor (%) | Only has a value while downloading or verifying stored data |
+| Available updates | Sensor | Names and versions reported by the hotspot |
+| Update available | Binary sensor | On when a firmware and/or data update is available |
+
+> Values stay "unknown" until the hotspot sends its first update message.
+> "Update available" turns off as soon as the download is being prepared.
 
 ## Dashboard example
 
@@ -79,15 +94,26 @@ Restart Home Assistant after changing the logger configuration.
 
 ## Deutsche Kurzanleitung
 
-Inoffizielle Home-Assistant-Integration fuer den SharkRF openSPOT4 DMR-Hotspot.
+Inoffizielle Home-Assistant-Integration für den SharkRF openSPOT4 DMR-Hotspot.
 
 1. `custom_components/openspot/` in das Home-Assistant-Konfigurationsverzeichnis kopieren (oder als Custom Repository in HACS einbinden).
 2. Home Assistant neu starten.
-3. Einstellungen -> Geraete & Dienste -> Integration hinzufuegen -> "openSPOT" -> IP-Adresse des Hotspots eingeben (Passwort nur, falls in der Weboberflaeche vergeben).
+3. Einstellungen -> Geräte & Dienste -> Integration hinzufügen -> "openSPOT" -> IP-Adresse des Hotspots eingeben (Passwort nur, falls in der Weboberfläche vergeben).
 
-**Wichtig:** Der openSPOT4 erlaubt nur EINEN WebSocket-Client. Das Web-Interface im Browser schliessen, sonst bekommt Home Assistant keine Verbindung (Close-Code 4000, "Sitzung wird woanders genutzt").
+**Wichtig:** Der openSPOT4 erlaubt nur EINEN WebSocket-Client. Das Web-Interface im Browser schließen, sonst bekommt Home Assistant keine Verbindung (Close-Code 4000, "Sitzung wird woanders genutzt").
 
-**Dashboard-Beispiel:** Im Ordner [`examples/`](examples/) liegt eine fertige Ansicht (Live-Anruf, Anruf-Tabelle, Status, Steuerung). Die Entity-IDs im Beispiel sind geraetebezogen und muessen nach dem Kopieren an die eigenen IDs angepasst werden - das geht nicht automatisch.
+**Firmware-Updates (ab v1.2.0):** Die Entitäten zeigen den Update-Stand nur an, sie installieren nichts.
+
+| Entität | Typ | Beschreibung |
+|---|---|---|
+| Firmware-Update-Status | Sensor | Aktueller Schritt, z. B. "Up to date" oder "Downloading" |
+| Firmware-Update-Fortschritt | Sensor (%) | Hat nur beim Herunterladen oder Prüfen der gespeicherten Daten einen Wert |
+| Verfügbare Updates | Sensor | Vom Hotspot gemeldete Namen und Versionen |
+| Update verfügbar | Binärsensor | An, wenn ein Firmware- und/oder Daten-Update bereitsteht |
+
+Bis zur ersten Update-Meldung des Hotspots sind die Werte unbekannt. "Update verfügbar" geht aus, sobald der Download vorbereitet wird.
+
+**Dashboard-Beispiel:** Im Ordner [`examples/`](examples/) liegt eine fertige Ansicht (Live-Anruf, Anruf-Tabelle, Status, Steuerung). Die Entity-IDs im Beispiel sind gerätebezogen und müssen nach dem Kopieren an die eigenen IDs angepasst werden - das geht nicht automatisch.
 
 ## License
 
