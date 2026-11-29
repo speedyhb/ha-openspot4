@@ -1,5 +1,9 @@
 # openSPOT4 for Home Assistant
 
+![](https://img.shields.io/github/v/release/speedyhb/ha-openspot4?label=Version&color=blue)
+![](https://img.shields.io/github/downloads/speedyhb/ha-openspot4/total?label=Downloads&color=brightgreen)
+![](https://img.shields.io/badge/License-MIT-green)
+
 Unofficial Home Assistant integration for the [SharkRF openSPOT4](https://sharkrf.com/) DMR (and more) hotspot.
 Shows live status data from the hotspot directly in Home Assistant: connection state, connected reflector/repeater, RSSI, BER, battery, call log and more.
 
