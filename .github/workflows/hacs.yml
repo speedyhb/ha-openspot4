@@ -1,0 +1,19 @@
+name: HACS Validation
+
+on:
+  push:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Checkout the repository"
+        uses: "actions/checkout@v4.2.2"
+
+      - name: "HACS validation"
+        uses: "hacs/action@main"
+        with:
+          category: "integration"
