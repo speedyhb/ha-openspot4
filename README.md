@@ -23,12 +23,11 @@ Shows live status data from the hotspot directly in Home Assistant: connection s
 
 ## Installation
 
-### Option A: HACS (custom repository)
+### Option A: Marketplace / HACS
 
-1. Make sure [HACS](https://hacs.xyz/) is installed.
-2. HACS -> Integrations -> **Custom repositories** -> add this repository URL, category **Integration**.
-3. Install **SharkRF openSPOT4** from HACS.
-4. Restart Home Assistant.
+1. **Home Assistant 2026.11 or newer:** Open **Settings -> Marketplace** (HACS is built in), search for **SharkRF openSPOT4** and install it. *(Available in the default catalog once the pending inclusion is merged; see below.)*
+2. **Older versions / not yet in the catalog:** Install [HACS](https://hacs.xyz/), then HACS -> Integrations -> **Custom repositories** -> add this repository URL with category **Integration**, and install **SharkRF openSPOT4**.
+3. Restart Home Assistant.
 
 ### Option B: Manual
 
