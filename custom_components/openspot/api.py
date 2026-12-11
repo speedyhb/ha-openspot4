@@ -20,6 +20,7 @@ _LOGGER = logging.getLogger(__name__)
 HTTP_TIMEOUT = aiohttp.ClientTimeout(total=8)
 REQUEST_TIMEOUT = 6
 RECONNECT_DELAY = 10
+MAX_RECONNECT_DELAY = 60
 HEARTBEAT_TIMEOUT = 60
 
 
@@ -51,12 +52,14 @@ class OpenSpotClient:
         password: str,
         on_message: Callable[[dict[str, Any]], None] | None = None,
         on_connection: Callable[[bool], None] | None = None,
+        on_auth_error: Callable[[], None] | None = None,
     ) -> None:
         self._session = session
         self.host = host
         self._password = password
         self._on_message = on_message
         self._on_connection = on_connection
+        self._on_auth_error = on_auth_error
         self._jwt: str | None = None
         self._ws: aiohttp.ClientWebSocketResponse | None = None
         self._pending: dict[int, asyncio.Future] = {}
@@ -129,14 +132,21 @@ class OpenSpotClient:
                 self._on_connection(value)
 
     async def _run(self) -> None:
+        failures = 0
         while not self._stop:
             try:
                 if not self._jwt:
                     await self.login()
                 await self._listen()
+                failures = 0
             except OpenSpotAuthError:
-                _LOGGER.error("openSPOT %s: login failed (password?)", self.host)
-                self._jwt = None
+                _LOGGER.error(
+                    "openSPOT %s: login failed (password changed?) - starting reauth",
+                    self.host,
+                )
+                self._stop = True
+                if self._on_auth_error:
+                    self._on_auth_error()
             except asyncio.CancelledError:
                 raise
             except aiohttp.WSServerHandshakeError as err:
@@ -150,7 +160,8 @@ class OpenSpotClient:
                     fut.set_exception(OpenSpotError("Connection lost"))
             self._pending.clear()
             if not self._stop:
-                await asyncio.sleep(RECONNECT_DELAY)
+                failures += 1
+                await asyncio.sleep(min(RECONNECT_DELAY * failures, MAX_RECONNECT_DELAY))
 
     async def _listen(self) -> None:
         url = f"ws://{self.host}/{self._jwt}"
