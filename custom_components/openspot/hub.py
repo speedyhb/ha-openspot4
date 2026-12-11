@@ -46,7 +46,14 @@ def _num(value: Any) -> float | None:
 class OpenSpotHub:
     """Hält alle Daten und benachrichtigt Entitäten."""
 
-    def __init__(self, hass: HomeAssistant, host: str, password: str, device: dict) -> None:
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        host: str,
+        password: str,
+        device: dict,
+        on_auth_error: Callable[[], None] | None = None,
+    ) -> None:
         self.hass = hass
         self.device = device  # Antwort von /check
         self.client = OpenSpotClient(
@@ -55,6 +62,7 @@ class OpenSpotHub:
             password,
             on_message=self._on_message,
             on_connection=self._on_connection,
+            on_auth_error=on_auth_error,
         )
         self._listeners: list[Callable[[str], None]] = []
         self.call_end_listeners: list[Callable[[dict], None]] = []
