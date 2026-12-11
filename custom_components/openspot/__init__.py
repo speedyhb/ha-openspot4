@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, EVENT_HOMEASSISTANT_STOP, Platform
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
@@ -30,7 +30,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: OpenSpotConfigEntry) -> 
     except OpenSpotError as err:
         raise ConfigEntryNotReady(f"openSPOT {host} unreachable: {err}") from err
 
-    hub = OpenSpotHub(hass, host, entry.data[CONF_PASSWORD], device)
+    @callback
+    def _on_auth_error() -> None:
+        entry.async_start_reauth(hass)
+
+    hub = OpenSpotHub(
+        hass,
+        host,
+        entry.data[CONF_PASSWORD],
+        device,
+        on_auth_error=_on_auth_error,
+    )
     entry.runtime_data = hub
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     await hub.async_start()
