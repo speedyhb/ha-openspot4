@@ -9,9 +9,16 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_HOST, CONF_PASSWORD
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .api import OpenSpotAuthError, OpenSpotClient, OpenSpotError
 from .const import DOMAIN
+
+PASSWORD_FIELD = TextSelector(type=TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
 class OpenSpotConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -47,7 +54,7 @@ class OpenSpotConfigFlow(ConfigFlow, domain=DOMAIN):
         schema = vol.Schema(
             {
                 vol.Required(CONF_HOST, default=(user_input or {}).get(CONF_HOST, "")): str,
-                vol.Optional(CONF_PASSWORD, default=""): str,
+                vol.Optional(CONF_PASSWORD, default=""): PASSWORD_FIELD,
             }
         )
         return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
@@ -69,6 +76,6 @@ class OpenSpotConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema({vol.Optional(CONF_PASSWORD, default=""): str}),
+            data_schema=vol.Schema({vol.Optional(CONF_PASSWORD, default=""): PASSWORD_FIELD}),
             errors=errors,
         )
