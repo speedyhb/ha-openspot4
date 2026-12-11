@@ -18,7 +18,7 @@ from homeassistant.helpers.selector import (
 from .api import OpenSpotAuthError, OpenSpotClient, OpenSpotError
 from .const import DOMAIN
 
-PASSWORD_FIELD = TextSelector(type=TextSelectorConfig(type=TextSelectorType.PASSWORD))
+PASSWORD_FIELD = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
 class OpenSpotConfigFlow(ConfigFlow, domain=DOMAIN):
